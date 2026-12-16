@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hanzile 汉字了</title>
+  <meta name="claude:search" content="...">
+  <link rel="stylesheet" href="hanzile.css">
+</head>
+<body>
+<main>
+  <h1 id="title" hidden>Hanzile <span>汉字了</span></h1>
+  <p class="sub" id="sub"></p>
+
+  <section id="home" class="screen">
+    <div id="fall" aria-hidden="true"></div>
+    <div class="hero">Hanzile <b>汉字了</b></div>
+    <p class="tag">Learn to read the real Chinese around you, one radical at a time. 5 minutes a day.</p>
+    <button id="start">Start</button>
+  </section>
+
+  <!-- ONBOARDING: Goal picker -->
+  <section id="onboard-goal" class="screen onboard" hidden>
+    <h2>First, let’s assess your Chinese level</h2>
+    <p>This helps us pick the right difficulty for you.</p>
+    <div class="goal-btns">
+      <button data-goal="beginner"><span class="gi">🌱</span><span><b>I just arrived in China</b><small>I can barely read anything yet</small></span></button>
+      <button data-goal="intermediate"><span class="gi">📖</span><span><b>I know some basics</b><small>But I struggle with new characters</small></span></button>
+      <button data-goal="comfortable"><span class="gi">⚡</span><span><b>I can read okay</b><small>I want to get faster and learn radicals</small></span></button>
+    </div>
+  </section>
+
+  <section id="onboard-result" class="screen onboard" hidden>
+    <div id="resultEmoji" aria-hidden="true"></div>
+    <h2 id="resultLevel"></h2>
+    <p id="resultScore"></p>
+    <button id="resultGo">Continue</button>
+  </section>
+
+  <!-- ONBOARDING: Character check -->
+  <section id="onboard-check" class="screen char-check" hidden>
+    <h2>Quick level assessment check</h2>
+    <p>No pressure — just tap whether you recognize each one.</p>
+    <div class="check-char" id="checkChar"></div>
+    <div class="check-py" id="checkPy"></div>
+    <div class="check-btns">
+      <button class="dunno" id="checkNo">New to me ✗</button>
+      <button class="know" id="checkYes">I know this ✓</button>
+    </div>
+    <div id="checkFeedback" aria-live="polite" style="min-height:1.6em;margin:12px 0;font-weight:700"></div>
+    <div class="check-progress" id="checkDots"></div>
+    <div class="check-count" id="checkCount" aria-live="polite"></div>
+    <button class="check-skip" id="checkSkip">Skip this →</button>
+  </section>
+
+  <!-- RADICAL DEX -->
+  <section id="dex" class="screen" hidden>
+    <div class="nav2" id="dexNav"><button class="navBtn2" aria-label="Menu" aria-expanded="false">☰</button><div class="navList2" hidden><button data-go2="chars">字 Characters</button><button data-go2="words">词 Word Match</button><button data-go2="idiom">成 Idiom of the week</button><button data-go2="dict">📘 Dictionary</button><button data-go2="dex">📊 My progress</button><button data-go2="menu">🏠 Main menu</button></div></div>
+    <h2 style="text-align:center;margin:0 0 4px">Radical Dex</h2>
+    <div class="dex-stat" id="dexStat"></div>
+    <div class="dex-legend">
+      <span><i style="background:var(--ok)"></i>Learned</span>
+      <span><i style="background:var(--part)"></i>Learning</span>
+      <span><i style="background:var(--line)"></i>Not seen</span>
+    </div>
+    <div class="dex-grid" id="dexGrid"></div>
+    <div id="dexCard"></div>
+    <button class="dex-close" id="retest" style="display:block;margin:18px auto 0">Want to test your skills to the next level?</button>
+  </section>
+
+  <!-- DICTIONARY -->
+  <section id="dictScreen" class="screen" hidden>
+    <div class="nav2" id="dictNav"><button class="navBtn2" aria-label="Menu" aria-expanded="false">☰</button><div class="navList2" hidden><button data-go2="chars">字 Characters</button><button data-go2="words">词 Word Match</button><button data-go2="idiom">成 Idiom of the week</button><button data-go2="dict">📘 Dictionary</button><button data-go2="dex">📊 My progress</button><button data-go2="menu">🏠 Main menu</button></div></div>
+  </section>
+
+  <section id="menu" class="screen" hidden>
+    <div class="menu">
+      <button data-m="chars"><span class="ic">字</span><span><b>Characters</b><small>Daily character · 5 tries</small></span></button>
+      <button data-m="words"><span class="ic">词</span><span><b>Word Match</b><small>Match Chinese words to meanings · canteen, metro &amp; campus</small></span></button>
+      <button data-m="idiom"><span class="ic">成</span><span><b>Idiom of the week</b><small>Guess all four characters · 5 tries</small></span></button>
+      <button id="dictBtn"><span class="ic">📘</span><span><b>Dictionary</b><small>Look up characters &amp; words · HSK 1–6</small></span></button>
+      <button id="dexBtn"><span class="ic">📊</span><span><b>Radical Dex</b><small>Your progress · all characters</small></span></button>
+    </div>
+  </section>
+
+  <section id="game" hidden>
+    <div id="nav">
+      <button id="navBtn" aria-label="Menu" aria-expanded="false">☰</button>
+      <div id="navList" hidden>
+        <button data-go="chars">字 Characters</button>
+        <button data-go="words">词 Word Match</button>
+        <button data-go="idiom">成 Idiom of the week</button>
+        <button data-go="dict">📘 Dictionary</button>
+        <button data-go="dex">📊 My progress</button>
+        <button data-go="menu">🏠 Main menu</button>
+      </div>
+    </div>
+    <!-- NEW: Daily / Practice switch (Characters and Words only) -->
+    <div class="levels" id="kind">
+      <button data-k="daily" class="on">Daily</button>
+      <button data-k="practice">Zen</button>
+    </div>
+    <div class="levels" id="levels">
+      <button data-lv="easy" class="on">Easy</button>
+      <button data-lv="medium">Medium</button>
+      <button data-lv="hard">Hard</button>
+    </div>
+    <div class="guessbar" id="guessbar">
+      <input id="inp" placeholder="汉字 or pinyin" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your guess: Chinese or pinyin">
+      <button id="go">Guess</button>
+      <button id="new">New game</button>
+    </div>
+    <!-- NEW: pinyin matches appear here while you type -->
+    <div class="cands" id="cands"></div>
+    <div class="guessbar" id="listrow"><button id="listbtn">📖 Show all allowed guesses</button></div>
+    <div class="cands" id="list" hidden></div>
+    <div class="hints" id="hints"></div>
+    <div id="hint"></div>
+    <div id="note"></div>
+    <div id="msg"></div>
+    <div class="wrap" id="wrap">
+      <div class="grid head" id="head"></div>
+      <div id="board"></div>
+    </div>
+    <!-- MATCH MODE board (words only) -->
+    <div id="matchzone" hidden>
+      <div class="match-score"><span class="match-timer" id="mtimer">0.0s</span> · Mistakes: <span id="mmistakes">0</span></div>
+      <div class="match-board" id="mboard"></div>
+      <div id="mreveal"></div>
+    </div>
+    <div id="reveal" hidden></div>
+    <div class="legend">
+      <span><i style="background:var(--ok)"></i>✓ match / right place</span>
+      <span><i style="background:var(--part)"></i>≈ close / related / elsewhere</span>
+      <span><i style="background:var(--no)"></i>no match</span>
+      <span>↑ target has more · ↓ target has fewer</span>
+    </div>
+  </section>
+</main>
+<script src="data.js" defer></script>
+<script src="hanzile.js" defer></script>
+</body>
+</html>

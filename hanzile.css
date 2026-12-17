@@ -165,6 +165,10 @@ input.tile:focus{border-color:var(--acc)}
 .check-count{margin-top:10px;font-size:.85rem;color:var(--mut)}
 .check-skip{margin-top:16px;font-size:.85rem;color:var(--mut);border:none;background:none;cursor:pointer;text-decoration:underline}
 
+/* placement test answers: stacked, full width so long meanings fit */
+.check-btns.ptopts{display:grid;gap:10px;max-width:420px;margin:0 auto;padding:0 8px}
+.check-btns.ptopts button{width:100%;text-align:center;padding:12px 18px;font-weight:600;font-size:1.05rem;background:var(--card);border:1px solid var(--line);color:var(--fg);box-shadow:var(--sh);border-radius:16px}
+.check-btns.ptopts button:hover:not(:disabled){border-color:var(--acc)}
 /* ===== RADICAL DEX ===== */
 .dex-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;margin:16px auto;max-width:600px}
 .dex-cell{width:100%;aspect-ratio:1;border-radius:12px;border:2px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;flex-direction:column;cursor:pointer;transition:.15s;font-size:1.3rem;font-weight:600}
@@ -222,11 +226,6 @@ input.tile::placeholder{font-size:1rem;color:var(--fg);opacity:.6}
 #settings select{font:inherit;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);flex:none}
 #settings input{appearance:none;width:48px;height:28px;padding:0;margin:0;flex:none;border:0;border-radius:99px;background:radial-gradient(circle at 14px 14px,#fff 11px,transparent 12px) #a1a1aa;cursor:pointer}
 #settings input:checked{background:radial-gradient(circle at 34px 14px,#fff 11px,transparent 12px) var(--ok)}
-#kb{margin:0 auto 12px;max-width:480px;text-align:center}
-#kb>div{display:flex;justify-content:center;gap:4px;margin-bottom:6px;flex-wrap:wrap}
-#kb>div:not(.cands) button{padding:10px 0;min-width:8.5%;border-radius:8px}
-#kb>div:last-child button{min-width:110px}
-#kbBuf{color:var(--mut)}
 #foot{color:var(--mut);width:100%;display:flex;justify-content:center;align-items:center;gap:10px;padding:20px 0 calc(16px + env(safe-area-inset-bottom,0px));font-size:.85rem}
 #mreveal .mprog{text-align:center;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px;margin:12px 0}
 #foot a{color:var(--mut);text-decoration:underline;cursor:pointer}
@@ -304,7 +303,6 @@ main{position:relative}
 /* ===== TITLE SCREEN: still, scattered, tilted words of different sizes ===== */
 #fall{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 #fall span{position:absolute;white-space:nowrap;font-weight:600;color:var(--mut);line-height:1}
-
 /* Settings / How to play share the title's row (wide screens) */
 @media (min-width:560px){
   main:has(#title:not([hidden])) #topbar{top:56px;height:calc(1.9rem*1.4)}

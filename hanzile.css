@@ -130,9 +130,10 @@ input.tile:focus{border-color:var(--acc)}
 .match-stars{display:flex;gap:4px;justify-content:center;margin:14px 0 6px;font-size:1.6rem}
 .match-stars .on{color:#f5a623}.match-stars .off{color:var(--line)}
 @media (max-width:500px){
-  .match-board{gap:12px;flex-direction:column;align-items:center}
-  .match-col{min-width:0;max-width:100%;width:100%}
-  .match-btn{font-size:1.05rem;padding:12px 8px;min-height:46px}
+  .match-board{gap:10px;flex-direction:row;flex-wrap:nowrap;align-items:flex-start;justify-content:center;max-width:100%}
+  .match-col{min-width:0;max-width:none;width:auto;flex:1 1 0;gap:8px}
+  .match-btn{font-size:.95rem;padding:10px 6px;min-height:46px;overflow-wrap:anywhere;line-height:1.25}
+  .match-btn .sub-py{font-size:.7rem}
 }
 
 /* ===== ONBOARDING ===== */

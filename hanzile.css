@@ -1,4 +1,3 @@
-
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --bg:#f7f7f5;--fg:#18181b;--mut:#8b8b93;--card:#fff;--line:#e4e4e7;--ok:#4caf6a;--part:#e0b43c;--no:#8f9199;--acc:#e5484d;--sh:0 1px 2px rgba(0,0,0,.05),0 10px 30px rgba(0,0,0,.06)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e0e10;--fg:#f4f4f5;--mut:#9a9aa3;--card:#18181b;--line:#2c2c31;--ok:#3d9a5a;--part:#b8912a;--no:#3a3a41;--acc:#ff6369;--sh:none}}
@@ -314,22 +313,3 @@ main{position:relative}
 #game:has(#matchzone:not([hidden])) #hint,
 #game:has(#matchzone:not([hidden])) #note,
 #game:has(#matchzone:not([hidden])) #guessbar:not(:has(>:not([hidden]))){display:none}
-
- .lesson{margin-top:14px;padding:12px 14px;border:1px dashed var(--line);border-radius:14px;text-align:left;font-size:.92rem}
-    .lesson h4{margin:0 0 8px;font-size:.95rem}
-    .ls-title{margin:10px 0 4px;color:var(--mut);font-size:.8rem;text-transform:uppercase;letter-spacing:.04em}
-    .ls-row{display:flex;gap:10px;align-items:baseline;margin:4px 0}
-    .ls-row b{font-size:1.2rem;min-width:1.6em}
-    .match-card.missed{border-color:var(--acc)}
-    .rv-flag{color:var(--acc);font-size:.78rem;font-weight:700;white-space:nowrap}
-    .rv-miss{text-align:center;margin:12px 0 8px;font-size:.9rem}
-    .rv-badge{display:inline-block;min-width:1.5em;padding:0 .45em;border-radius:999px;background:var(--acc);color:#fff;font-size:.75rem;line-height:1.5;text-align:center;margin-left:6px;font-weight:600}
-    .rv-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 18px;box-shadow:var(--sh);max-width:420px;margin:14px auto;text-align:center}
-    .rv-type{color:var(--mut);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
-    .rv-front{font-size:3.4rem;line-height:1.2;font-weight:600;margin:6px 0 10px}
-    .rv-back{margin-top:10px;font-size:.95rem;line-height:1.5}
-    .rv-rate{display:flex;gap:10px;margin-top:16px}
-    .rv-rate button{flex:1;padding:10px 6px;line-height:1.3}
-    .rv-rate small{display:block;font-weight:400;opacity:.85;font-size:.75rem}
-    .rv-yes{background:var(--ok);border-color:var(--ok);color:#fff;font-weight:600}
-    #revBody .mut{color:var(--mut)}
